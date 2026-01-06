@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Emuavobor - Narrative & Game Design Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 1s ease;
+        }
+
+        .tagline {
+            font-size: 1.3em;
+            color: #b8b8d1;
+            margin-bottom: 15px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .subtitle {
+            font-size: 1em;
+            color: #9393b3;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        nav {
+            margin: 30px 0;
+            animation: fadeIn 1s ease 0.6s both;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 20px;
+            padding: 8px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 60px 0;
+            animation: fadeIn 1s ease;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #f093fb;
+        }
+
+        .project-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: #d1d1e0;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .skill-tag {
+            background: rgba(118, 75, 162, 0.3);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            border: 1px solid rgba(240, 147, 251, 0.3);
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95em;
+        }
+
+        .read-more-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #d1d1e0;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            margin: 10px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .contact-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 20px 0 40px 0;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .project-detail {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .project-detail h2 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .project-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.8;
+            color: #e0e0f0;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .project-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .project-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .project-content::-webkit-scrollbar-thumb {
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 10px;
+        }
+
+        .project-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(102, 126, 234, 0.7);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #8b8b9e;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .section-title, .project-detail h2 {
+                font-size: 2em;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .project-content {
+                padding: 20px;
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active">
+        <header>
+            <div class="container">
+                <h1>David Emuavobor</h1>
+                <p class="tagline">Narrative Designer & Game Writer</p>
+                <p class="subtitle">Crafting immersive worlds and compelling stories across games, film, and interactive media</p>
+                <nav>
+                    <a href="#projects">Projects</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <h2 class="section-title">Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <span class="project-type">Game - Competitive Arena</span>
+                        <h3>CyberSpawns</h3>
+                        <p class="project-description">Lead writer for a futuristic competitive game set in 2165. Designed the world-building framework for a nanotech-powered tournament saga, creating 6+ diverse characters with unique voice lines, backstories, and personalities.</p>
+                        <div class="skills-list">
+                            <span class="skill-tag">World Building</span>
+                            <span class="skill-tag">Character Development</span>
+                            <span class="skill-tag">Dialogue Writing</span>
+                        </div>
+                        <button class="read-more-btn" onclick="showProject('cyberspawns')">Read Full Document</button>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-type">Game - Strategy</span>
+                        <h3>Warchief</h3>
+                        <p class="project-description">Created narrative framework and character lore for a strategic settlement game. Wrote detailed backstories for 9 unique warchiefs including Abdul, Shabba, Oni, and Talia.</p>
+                        <div class="skills-list">
+                            <span class="skill-tag">Character Arcs</span>
+                            <span class="skill-tag">Faction Design</span>
+                            <span class="skill-tag">Historical Fantasy</span>
+                        </div>
+                        <button class="read-more-btn" onclick="showProject('warchief')">Read Full Document</button>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-type">Game - Sci-Fi Action</span>
+                        <h3>Material X</h3>
+                        <p class="project-description">Lead writer for a dystopian mercenary game set in 2080. Developed character-driven narratives for 7 playable characters exploring themes of survival and moral ambiguity in a world torn by the Energy War.</p>
+                        <div class="skills-list">
+                            <span class="skill-tag">Dystopian World-Building</span>
+                            <span class="skill-tag">Character Lore</span>
+                            <span class="skill-tag">Thematic Writing</span>
+                        </div>
+                        <button class="read-more-btn" onclick="showProject('materialx')">Read Full Document</button>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-type">Film - Sci-Fi Thriller</span>
+                        <h3>A Little Cure</h3>
+                        <p class="project-description">Wrote screenplay for a psychological sci-fi thriller exploring nanotech ethics in rural Nigeria, 2043. Balanced intimate character drama with philosophical questions about technology and consciousness.</p>
+                        <div class="skills-list">
+                            <span class="skill-tag">Screenplay Writing</span>
+                            <span class="skill-tag">Sci-Fi Horror</span>
+                            <span class="skill-tag">Ethical Dilemmas</span>
+                        </div>
+                        <button class="read-more-btn" onclick="showProject('littlecure')">Read Screenplay</button>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-type">Film - Drama</span>
+                        <h3>Project Lumo</h3>
+                        <p class="project-description">Crafted screenplay following journalist Michael Okoro's journey across Africa's continental rail system, examining the cost of technological advancement and systemic corruption.</p>
+                        <div class="skills-list">
+                            <span class="skill-tag">Social Commentary</span>
+                            <span class="skill-tag">Political Thriller</span>
+                            <span class="skill-tag">Afrofuturism</span>
+                        </div>
+                        <button class="read-more-btn" onclick="showProject('lumo')">Read Screenplay</button>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-type">Film - Horror</span>
+                        <h3>Nsingi</h3>
+                        <p class="project-description">Wrote folklore-inspired horror screenplay centered on a coming-of-age hunt gone wrong. Balanced traditional storytelling with visceral horror elements and emotional weight.</p>
+                        <div class="skills-list">
+                            <span class="skill-tag">Horror Writing</span>
+                            <span class="skill-tag">Folklore</span>
+                            <span class="skill-tag">Cultural Mythology</span>
+                        </div>
+                        <button class="read-more-btn" onclick="showProject('nsingi')">Read Screenplay</button>
+                    </div>
+
+                    <div class="project-card">
+                        <span class="project-type">Film - Psychological Drama</span>
+                        <h3>The Shimmer</h3>
+                        <p class="project-description">Wrote haunting short film about Mazi, an exhausted Lagos Uber driver who begins seeing death omens. Merged supernatural elements with grounded emotional realism.</p>
+                        <div class="skills-list">
+                            <span class="skill-tag">Short Film</span>
+                            <span class="skill-tag">Psychological Horror</span>
+                            <span class="skill-tag">Urban Drama</span>
+                        </div>
+                        <button class="read-more-btn" onclick="showProject('shimmer')">Read Screenplay</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <p>I'm David Emuavobor, a narrative designer and game writer specializing in immersive world-building, character-driven storytelling, and thematic depth across multiple mediums. My work spans competitive games, strategic experiences, screenplays, and interactive narratives.</p>
+                    
+                    <p>From the nanotech-powered arenas of CyberSpawns to the dystopian wastelands of Material X, from the psychological horror of rural Nigeria in A Little Cure to the folklore-driven terror of Nsingi, I craft stories that explore the human condition through speculative lenses.</p>
+                    
+                    <p>My approach combines strong character development with thoughtful world-building, creating narratives where player agency and emotional resonance intersect. Whether designing dialogue systems for competitive fighters, crafting character lore for strategic games, or writing screenplays that blend social commentary with genre storytelling, I believe great narratives emerge when compelling writing meets intentional design.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Let's Work Together</h2>
+                <div class="contact-info">
+                    <p style="margin-bottom: 30px; font-size: 1.1em; color: #d1d1e0;">Interested in collaborating on your next narrative project? I'd love to hear from you.</p>
+                    <a href="mailto:Davidkevwe63@gmail.com" class="contact-button">Email Me</a>
+                    <a href="https://www.linkedin.com/in/david-emuavobor-342a65136" class="contact-button">LinkedIn</a>
+                    <a href="https://discord.com/users/davidgare" class="contact-button">Discord</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 David Emuavobor. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- PROJECT PAGES -->
+    <div id="cyberspawns-page" class="page"></div>
+    <div id="warchief-page" class="page"></div>
+    <div id="materialx-page" class="page"></div>
+    <div id="littlecure-page" class="page"></div>
+    <div id="lumo-page" class="page"></div>
+    <div id="nsingi-page" class="page"></div>
+    <div id="shimmer-page" class="page"></div>
+
+    <script>
+        const projects = {
+            cyberspawns: {
+                title: 'CyberSpawns',
+                type: 'Game - Competitive Arena',
+                tags: ['World Building', 'Character Development', 'Dialogue Writing', 'Lore Design'],
+                content: `SYNOPSIS
+The year 2165.
+The growing use of nanotechnology has changed the world's landscape. Limits were broken, and impossibilities were reassessed. For 80 years, the use of nanotech has brought a lot of good to the world, revolutionising every sector: medicine, engineering, architecture, industry, and even fashion.
+Nanotech was indispensable. Man embraced machines to operate on a whole new level.
+With this surge in Nanotech research, civilisation broke new walls, and with it, the advent of the data-generated biotechnological beings called Cyberspawns. These Cyberspawns were stored in a special suit. When activated, nanobots would self-assemble to create the form of the Cyberspawns, and the trainer could control them freely.
+This new source of recreation soon became a global sensation; Squads, Guild Halls, Schools and more were formed dedicated to the use of Cyberspawns. For years, people from all around the world would gather to fight against the best of the best in the World Cyberspawns tournament, aiming to claim the ultimate prize of being the Cyberspawns World champion.
+
+CHARACTERS
+
+Tobi
+Age: 18-year-old (March 24th, 2168.) 
+Height: 185cm
+Place of Birth: Cyber-City
+The boy genius, like a storm, took the Cyberverse with a bang. He breezed through the preliminary stages of the international tournament, having the record for the best debutant in the game's history. Many say he was fortunate to have won the 17th world tournament, as his active skill, Maintenance, just gave him the edge against the favourite that year. He certainly revolutionised how Bio-gent trainers were viewed.
+
+He is a germophobe, hence the mask. He knows to take caution and never makes a decision he has yet to think through. An expansion on this, he is confident about his ability but cautious of his opponent's skill. 
+-Caption Hitsugaya Tochiro from Bleach is a good reference for his personality type. 
+- Huey from The Boondocks is another reference.
+
+QUIPS
+Selection screen 
+"Only fools rush in."
+" It's about time."
+Game start 
+"This will be over in an instant."
+"Let's get this over with."
+"Hopefully, you'll be more of a challenge than the other guy."
+Spawn 
+"Disperse!"
+" Rise!"
+Special skill 
+"Let's take this up a notch."
+"Close down." 
+Victory
+"Didn't even break a sweat."
+"It was only a matter of time, your defeat---- was inevitable."
+"Don't feel too bad, not everyone can be a genius."
+Defeat 
+"How? I calculated everything to perfection"
+"Impossible! To lose to the likes of you?"
+
+Ikemba
+Age: 36-year-old (January 18th, 2150.) 
+Height: 188cm 
+Place of Birth: CARBON CITY
+Not originally from CYBERCITY but from CARBON CITY. Ikemba is famous for his exploits in the 5th World Tournament, which he barely lost. He is reputed for his tact and wittiness, especially his special skill 'Order over life' which famously won him the 8th world tournament flawlessly. Ikemba is reputed as a Daredevil Cyberspawn legend. He now plays locally after losing once again in the 10th World Tournament to another legend.
+
+QUIPS
+Selection screen
+"My enemies will suffer!"
+"I'll make this quick."
+"By my hand, all shall fall!"
+Game start
+"Brace yourself!"
+"You dare challenge me?" 
+"I'll crush you in an instant!" 
+Spawn 
+"Go forth!"
+Special skill 
+"It's over!"
+
+Stelix  
+Age: 26-year-old (October 22nd, 2159.) 
+Height: 170cm
+Place of Birth: East-Frost
+
+A Cybercity fan favourite. The crowd cheers whenever she steps into view. She is famous as the once-rising star of the Cyberspawn enterprise. Her face was once carried as the poster girl of the Cyberverse and finished as runner-up twice in a row, before eventually winning the 13th world tournament championship. Her Styx Helix is one of the most formidable skills in the market and puts her as one of the opponents to beat. 
+
+QUIPS
+Selection screen
+"Don't be boring, let's have some fun."
+Game start
+"You got my attention, can you handle it?"*
+"All it takes is one kiss from me."
+Spawn 
+"Dance for me, baby."
+"Dance, my babies"
+Special skill 
+"Piece of cake."
+Victory
+"I might just go to the spa later."
+Defeat 
+"Oh well, that didn't turn out as planned."
+"Uuuuuuuh, Fiesty"
+
+Chi
+Age: 27-year-old (October 6th, 2158.) 
+Height: 167cm
+Place of birth: Carbon-city
+
+She came into the limelight after her famous victory against Ikemba in the 10th World Tournament held in EAST-FROST. It put her skill, PROCESSOR ANALYSIS, on the map. She epitomised the Daredevil Cyberspawn class with her style of play. She shockingly lost once in the preliminary stages but made up the following year, winning the 12th championship against Stelix.
+
+QUIPS
+Selection screen
+"Let's go!"
+"Onward march to victory!"
+Game start
+"Stand up, soldier!"
+Spawn
+"Out and about, boys!"
+Special skill
+"Let's shake things up!"
+Victory
+"Believe in yourself and one day you'll be as great as me."
+"Success is not so far off; all it takes is hard work."
+Defeat 
+"I have to work harder."
+"Failure is not an option, I must do better!"
+
+AISHA  
+Age: 21-year-old (February 28th, 2164)
+Height: 155cm
+Place of Birth: Old Inland
+
+A big fan-girl of The Doctor from OLD-INLAND, which has the least number of Trainers. 
+She hails from an odd generation of Mech trainers. She learnt from studying 
+legends like Olanna and The Doctor. She rose to the top tier of ranked battle in the city (OLD-INLAND), topping the local charts three times in a row since she made her debut. This put her on the map, giving her rare fame for someone from OLD-INLAND. 
+Her shy and evasive nature was usually misleading in battle. It usually led to people underestimating her ability.
+
+QUIPS
+Selection screen
+"Hello…, pleased to meet you"
+"I'm, uh, not really good with words."
+"Let's just play, okay?"
+"Do you think I'll ever meet The Doctor?"
+Game start
+"I'll give it my best."
+Spawn
+"Game face."
+"Watch me."
+Special skill
+"Can't lose now."
+Victory
+"Ermm—Hope I didn't hurt you."
+Defeat
+"I'll do better next time."
+
+GBENGA GANA  
+Age: 23-year-old (September 30th 2162)
+Height: 183cm
+Place of Birth: Carbon City
+
+The rising star from CARBON CITY. He made his debut in the 15th World Tournament but lost in the early stages of the knockout rounds. It was rumoured that he had forfeited due to personal reasons, although he had dominated the entire time. He was absent from the 16th tournament, and when he made his comeback in the 17th tournament, he was routed as the favourite to win it. He narrowly lost to Tobi, which sparked rumours of a new rivalry that had not been seen since the days of The Doctor and Chad.
+
+QUIPS
+Selection screen 
+"Na we dey run this town."
+"Na me be boss normally.
+Game start
+"Omo, this thing lit."
+Spawn
+"Oya, Turn up."
+"Shake body."
+Special skill
+"Omo, rush them!"
+Victory
+"You think say you get chance before?"
+Defeat
+"No, make we go again."
+
+Origins
+He waited till the lights turned green. There was no need to rush now. He was late again. For the fifth time? He couldn't remember. Charles knew he would have to come up with an explanation that was cogent as well as persuasive. Donna would understand, she always did, but Grey? Now that was what he worried about.
+Charles, a renowned Nanoscientist. One of the best the field had ever seen. The numerous award boards that hung on the wall of his office could intimidate anyone who walked in there. But he had always seen himself as something else, something that he always preferred to define himself by, a father. But that detail, that small detail, seems to have been so evasive in recent times. Grey was growing up fast. He wouldn't be surprised if he saw a beard on his face one of these days. Something had changed, something really basic. If he remembered right, he had always been this busy. His profession needed it, but why had it seemed like things were so different from before? He was so busy that he probably hadn't seen Grey for a week.
+Charles drove in as slowly as he could manage, noting the light that shone from Grey's room. He was awake. He would have the conversation he had put off for so many weeks now. He walked into the living room; Donna was asleep on the couch. She must have been waiting for him. He made his way upstairs. The sound from the video game hit his ears. He knocked softly and listened as the sound went off; the lights followed after. He sighed. Of course, that was the reaction he had expected. Charles made his way downstairs to the kitchen. His dinner was stale, but he had it all the same. He drifted towards the basement, seemingly bothered by the gravity of everything that had transpired. Sleep was out of the question; he needed to work, to get his mind off things.
+Down in the basement, where his former workshop was. Charles contemplated just how much things had deteriorated. He was bothered, of course, he was. Father of the Year? He sneered at himself. He looked around, going through the old boxes. One fell as he fiddled around. Pictures of him and Grey as a child playing are scattered about the floor. He pored over the pictures, remembering that there was such a time when they were inseparable. Another box had leftover tools for a game he had designed for Grey. He thought back to that time, Grey had been beyond ecstatic. He reminisced for a while, and in no moment jumped as though he had realised something. He quickly ran out to the car and drove out to a store to get some supplies.
+For the next few months, he came home earlier, only to spend all his time in the basement. Everyone noticed he was always in the basement; some days, he didn't come out of it at all. All sorts of sounds could be heard coming from the basement, the most being Charles' exasperated frustration. Donna and Grey knew to leave him alone in those moments. They knew he was a passionate man and easily got lost in his work. He was never one who could express himself, maybe not in the way everyone else could. He always seemed to be faster than his words could catch up to. They loved him, but he made it hard for them to show, with every effort put only seeming to drive him further into his work.
+One afternoon, he knocked again at Grey's door, convincing him to follow him, he led him towards the basement with Grey following disgruntledly.
+"What are we doing here, Dad?" Grey asked languidly as they approached the door of the basement.
+"A little patience, Grey," Charles replied
+"But come on, you know this is my free time. I should be deep in games by now."
+"This will be worth your while, I promise."
+Charles opened the door; Donna was sitting waiting for them both. Charles walked to a corner and brought out some new gear that glowed softly. Charles wore one gear and Donna another. Grey looked on curiously,
+"I know things haven't been so great between us," he said, looking at Grey. They both motioned, and nanobots began to crawl out of the gears, whirling and twisting and eventually Charles took the form of a bear while Donna's an Eagle.
+ "So, for the past few months, I've been down here working on something that I hope would blow your mind."
+ "What are they, Dad?" Grey asked wide-eyed
+"They are data-generated beings, using the nanobots, they take the form of animals whose-"
+"What do you call them?" Grey interrupting
+"Grey! Don't be rude." Donna said laughing
+ "I don't have a name yet, but I know just how crazy you are about games, and I thought, why not take this out of… well, you know." Charles smiled, realising he would have to find a way to better convey what he wanted to explain.
+"I love it; I absolutely love it," Grey said excitedly.
+"Want to try?"
+"Do you even have to ask?"
+Charles stood and watched Grey. He was a natural with the tools; he wielded them with such dexterity that it seemed as though they were tailor-made for him.
+"So, what would you want to call it?"
+"Wait– me? I can name it?"
+"Why not? I made it for you."
+Grey thought for a while, "Spawns, no CybernicSpawns, no Cyber–spawns. I'll call it CyberSpawns."
+"That's quite the name," Donna said with a chuckle.
+"CyberSpawns it is," Charles said with all resolve.
+
+World Tournament Saga
+Introducing the world to CyberSpawns had been a breakthrough of its own; reproducing them to suit the different tastes and preferences was another.
+Charles had intentions for different variations to be produced in mass, which prompted him to travel around the world, gathering as much information as he could on the different species of animals available.
+As they approached the city, he noticed a few changes, little ones. There were newer shops at every corner and turn. Billboards that advertised the biggest tournament the world had ever encountered.
+He looked at Grey, who was fast asleep; he needed it. He was older now, a little darker from all that travelling. He smiled as he remembered the past few months. His mother would have missed him, but it was long overdue for him to spend that much time with him. 
+Charles, after a few months of working privately on the CyberSpawns, decided to bring the development of the Spawns to a more corporate setting where he had better and more sophisticated tools. He was at first adamant to turn this into another enterprise like his previous inventions, but Grey's enthusiasm did well to convince him that things wouldn't just go back to normal. He even decided to work mostly from the basement, where Grey could easily access him. But he also knew that if the CyberSpawns were ever to be mass-produced, he would have to work differently. He made this clear to Grey, who was very ecstatic about the prospect of mass production. They both decided that Grey could visit the lab occasionally, and he did, suggesting on numerous occasions, ideas on how CyberSpawns could become more in vogue. Charles occasionally laughed at the exuberance, but he smartly gave little tasks that he knew Grey could contribute. He even went out of his way to make sure that Grey was in the lab each time a new development was made, bringing him closer to the inner workings of CyberSpawns. The last step had been him taking Grey on the trip to secure more variations.
+The last few months have been an answer to the need for mass production. Garnering all those samples had taken its time, but it seemed worthwhile now. A signpost ahead had a variation of CyberSpawns he hadn't seen before,
+"That's new."
+He smiled. What had started as a project to make up with his son had turned out to be one of the biggest breakthroughs he had gotten in his work. Grey was roused a little, and he slowly opened his eyes.
+"Are we home?"
+"Yeah, we finally are."
+Grey looked around excitedly; he couldn't wait to show his friends all that he had done. Also, he was excited about the forthcoming tournament. He had learnt just how crazed everyone was about participating, that getting into the actual tournament held some prestige. But one had to first pass the preliminary stages that qualified one as skilled enough to participate in the biggest tournament possible. A participant had to have at least six CyberSpawns to qualify, but being skilled enough was also determined by the types a participant had. The availability of variations made the game purely a matter of skill, showing that such fine mettle was the order of the day. The best trainers had their cliques, and every circle had different variations to strengthen the bunch, trading amongst themselves to better strengthen their squads. Everyone chose what art their combinations should be called; matching strengths and hearts was just beyond the measure of valour. Donna was on the lawn of the house waiting for their arrival. Grey soon after left hurriedly to meet up with friends. He wanted to be the champion. But had to first get through the team stages, which depended on the strength of the team rather than the individual. Grey knew he could easily be considered the best trainer, but he had seen some radical play from some trainers that had surprised him.
+Everywhere seemed to boom with anticipation of the 1st CyberSpawns world tournament, which was only a fortnight away.
+
+Grey knocks at the door softly. He pushes it slowly to see Charles asleep on his desk. He hadn't been home for a few days. He looked like he needed the sleep. Grey was scheduled to meet him at the office today. There were new updates and upgrades to the Cyberspawns model he had previously seen. Charles had talked about it but hadn't understood what was said. On his table, there were several models of animals, some put together, others apart. It seemed like some weird Meta-mixing was happening.
+"Weird," Grey mutters, noticing some combination that didn't remind him of any animal he knew.
+On a computer nearby, he could see rendered models of the same animals. He peered through and was fascinated by the different permutations.
+"Pretty cool, right? " Charles says, startling Grey.
+"Yeah, they are," Grey replied, turning to see his father standing beside him. "You've been busy."
+"Yeah," Charles replied, chuckling a bit.
+Father and son hug. Grey motioned to the screen and the models on the table, 
+"These are strange."
+"Oh yeah, you haven't seen those. They are modifications and variants of the basic classes of the Spawn set. We are trying to see just how many permutations we can have. Breeding, but not so much." Charles stopped seeing the excited look on Grey's face.
+"I thought so too," skipping through different models on the screen, "they seem to have the essential physical traits. "
+"We tried not to stray too far away, we retained the basic 5 classes, Aqua, Mammals, Reptiles, Primate and Aves."
+"Is that what we are calling them?"
+"Why? Anything wrong with them?"
+"Not fundamentally, but it sounds old and all science. There's no fun to the words."
+Charles almost rolled over laughing,
+"That's such a youngish thing to say."
+"Come on, Dad, it has to be cool--- it has to be hip."
+"What do you have in mind?" Charles says, after a while, finally controlling his laughter.
+Grey scratched his head for a while, and he scrolled through several of them. Charles watched him as he chirped away. He smiles as he sees just how close they had become over the past few months--
+"Hydra, Raptors, Beast-- - " Grey screamed out excitedly.
+"Wait, what?" Charles looked back, obviously startled.
+"We could call the Aqua, Hydra, the reptiles Raptors and the Mammals beasts. I haven't quite figured out the rest"
+"Hydra? You realise that's a reptile with many heads, right?" Charles laughed.
+"But it sounds cool when you say it." Grey pouts.
+Still laughing, Charles thought about it for a moment.
+"Alright, you are the boss, but you'll have to come up with the others soon"
+"Without fail", Grey let out a shriek of excitement. 
+
+Prequel to the 18th World Tournament
+After some years of travelling around the world, Grey finally decides to come back home. He had spent the last five years developing the variations of the CyberSpawns, preparing to unveil to the world an even better strain of CyberSpawns generation. His generation had stretched the limit to which the older strain of CyberSpawns could function. He had seen the problem after he took over the enterprise from his father.
+Going through the streets, he saw posters announcing the 18th-year world tournament. He tried to recall the last time he battled. He stroked his right arm where the nanobots were stored, and he hadn't used them in a while. He knew he could argue that his new strain would make these old types of CyberSpawns obsolete. He had been able to highlight the best traits in animals and had found a way to create CyberSpawns variations that better utilise these traits. The new strain now promised faster, stronger CyberSpawns. It was such a breakthrough that even his father couldn't achieve; he thought for once that he had finally made his mark in the creation of CyberSpawns, something that could be his and his only.
+"Dad would be proud all the same."
+As he got closer to his destination, he saw a statue of himself next to his old Spawn, and he could see written in bold letters, 
+"The Doctor, greatest legend ever". He nearly chuckled, "When did they put that up?"
+He had gotten an email inviting him to make an appearance at the opening ceremony, as a form of celebration of his achievements in the CyberSpawns development, and it was also the unveiling of the new strain of CyberSpawns.
+
+CAMPAIGN
+Grey stood by the window, staring down from his office. He looked at the city, whose development had far exceeded that of most cities with the same reputation. He knew most of these developments had come from his father's work, his father's sacrifice. He sighed as he remembered how difficult he had been as a child.
+"It was necessary after all."
+The time beeped 12 AM. He had been in the office for two days. Recently, there had been a new influx of players, a whole flock of them using the gaming platform. He looked around, he could see through the glass door that none of the staff had left either. They were running a diagnostic since they could not account for the increase.
+His assistant Pamela paced about, talking quickly to the rest of the staff. It seemed they had discovered something. Grey watched them, not wanting to give away his anticipation. So, he went back to the window in wait for Pamela, as she rushed towards his office.
+"We have found it…" She said pensively.
+"What is it?" His voice sounded louder than he thought it would.
+"It's a virus. What we had noticed as a player influx was actually the virus replicating itself."
+"How bad is it?"
+"It has corrupted 85 per cent of the Cyberverse?"
+"85? How could we have missed such a growth?" Grey asked, almost screaming.
+"We could barely detect it because of the short lifespan of the original strain. It dies just before we can detect it, but replicates itself in such a way that we could only notice its offspring as a new Cyberspawn."
+Grey began pacing around, "What does that mean? It created a new variation of its own?"
+"Something of the sort. It has learned so much from our variations. It seems to only activate when one enters the Cyberverse, where it attacks the Cyberspawns there. We could have noticed it, but it seemed to us as though it were a normal battle that had occurred. At least that's how the data shows it.
+Grey was fuming now. This was bad. The gravity of this situation, using bad to describe it, was a compliment.
+"How do we fix this? You have a solution, don't you?"
+"We have narrowed it down to two. Upload an antivirus that would attack the virus. Basically, the variation that isn't ours—"
+"But wouldn't that mean---"
+"Yes, it would. We won't be able to use the new strain of Cyberspawns we have been working on."
+"We can't do that. It'll be years of research down the drain. What's the other option?"
+"It'll be to manually attack this virus directly. If they are drawn to Cyberspawns, we can eradicate them by killing them off during battle, although it'll be a painstaking task, it'll reduce them to a good degree."
+Grey weighed the options in his mind. He knew the feasibility of the second option was slim, but he knew he could devise a way to increase the odds. The first option was out of the way. The risks were beyond just the intended new variations, but also the old ones. If they uploaded an anti-virus that attacked new variations, it would affect the breeding process that was core for the reproduction of the existing Cyberspawns. That would mean new variations from breeding would no longer be possible.
+"I assume we are going with the second option." He said with all resignation.
+"The only trouble with that, as I said, 85 per cent have been infected all around the world, and it would require quite a workforce to battle them. But it is still the most viable option."
+"Send the word. Recruit as many as you can find. Old champions, new ones. Just get to anyone who has shown competence. We are going to erase this virus the old-fashioned way."
+Pamela turned to leave, but she stopped as though she remembered something.
+"Is there a chance you are coming out of retirement?"
+Grey smiled and felt for his arm. He could if he wanted to. He did feel the desire, but it would have to be a last resort.
+"We'll see."`
+            },
+            warchief: {
+                title: 'Warchief',
+                type: 'Game - Strategy',
+                tags: ['Character Arcs', 'Faction Design', 'Historical Fantasy', 'Strategic Narrative'],
+                content: `WARCHIEF LORE:
+
+It all happened so fast. All that we've built has fallen into shambles. The ghost of the old world has remained, seared into our minds, and I fear it'll never go away.
+My people's riches became the very source of their poverty. The development we had reached, the heights we had attained, created such a laxity that we took for granted the very things which had shot us to the top of the food chain. 
+At first, it could be dealt with, but then it all passed by our eyes when it happened. The invasion. 
+No one could have seen it coming, maybe we could have, but we were too blind, too trusting in our own ability. They came at night, destroying the first wall of our great city. They took the towers that were meant to warn us. They struck fast, moving quickly to our town hall, where our chief resided. They turned our town into ruins, our formidable city. But that did not satisfy them; they wanted to wipe us all. Not all were as lucky as us. Those who escaped barely did so with their teeth. Once we owned the great city, but now we had no home of our own.
+For years, we sojourned, travelling in our little herd. Trading our few wares, those we could carry on breath's notice, to survive. We never thought we'd ever again have any hope. It certainly didn't feel like it.
+During our many travels, we heard of a new place. A place that could give us a new beginning, a place of hope. The West, they called it. The tales that surrounded it seemed too good to be true; no place could be that good, but we had little choice. We needed hope and this was it. So, to the west we travelled, growing in our little company.
+The West was everything the rumours held about them. It was a place far richer than any place we had ever encountered. The place was full of life, of immense possibility. We decided to settle here, taking advantage of the large acres that stretched far beyond our eyes. 
+We soon discovered that other groups of settlers stayed on the lands. They had probably followed the stories that drew us to the land. The lands were large, but now we had to compete to get the best parts, the more favourable positions, that had better water supply and distribution of sunlight. There were constant clashes between the settlers to get these better amenities. Even though our company had grown, we were at a disadvantage. The other settlers seemed better prepared, had better defences, and from our experience, we knew that being alone was dangerous, so we sought allies, those who had the same goals as we did. Such alliances boosted our chances, our chances of rebuilding again and being a force.
+On the other hand, scattered across the lands, a settlement of barbarians called rogues terrorised the vicinity. They raided nearby villages and towns, stealing and ravaging their products, claiming whatever progress these villages had made. We needed our alliances even more to defend ourselves against these impending attacks. We didn't want to make the same mistake we had once made; we weren't going to let our guard down, to get back to who we once were.
+
+CHARACTERS
+
+Abdul
+
+Bio:
+He is the adopted son of a famous merchant. After years of failed attempts to be a merchant himself, he found occupation as a merchant guard.
+For years, he worked for a group of travelling merchants who crossed the Mediterranean to sell their wares. He protected their goods and their lives, through the ruffians that lurked in the seas and deserts owing to the looming air of war.
+The war saw his services and skills grow in need and stature. Formidable in his task, he was a leader whom his fellow guards looked up to. His courage in rallying through difficult near near-impossible missions grew his fame and respect.
+ 
+Lore:
+"What's that?"
+Two miles from the east wall. Two scouts were on their way back from a weekly find. For four days, they had been on the road. It had taken that long because they had taken all the routes that reduced the likelihood of them running into rogues who usually preyed on scouts or travelling bands.
+"It looks like a body."
+"It must be a rogue."
+They walked closer to it and saw a body soaked in its own pool of blood.
+"You think he's alive?"
+"With that amount of blood lost? I can bet he's dead."
+As they turn to go, the body moves a little, groaning.
+"He must have heard us; it's a miracle how he can still be alive."
+ 
+He rolled on the bed and tried to sit up, but a stab of pain ran through his stomach. He could feel his stitches open and bloodied. He heard some voices shouting out words to him that he couldn't understand. They rushed to him and made him lie down. He noticed a little girl at a corner watching him just before he went unconscious again.
+When he finally came to, he tried to remember where he was and how he had gotten there. Everything looked strange. His head hurt. He wasn't sure he could remember who he was. He tried to think about his name or where he was from. On his right arm, he saw a tattoo. He remembered getting it. It was a few years ago, as an initiation into his tribe—His tribe. He could remember his tribe. They were merchants who travelled about selling wares and products. He was a guard who protected the selling merchants. He then remembered what had happened. His head hurt as he recalled what had happened. He screamed out suddenly, which drew some attention to him. They tried talking to him again, but still, he couldn't understand them. They spoke a strange language. They tried to sign to him to make him understand them.
+"I can't understand you." He said to them, on hearing his voice, they realised the problem; he didn't speak their language. They whispered amongst themselves and asked the little girl who stood at a corner to call someone. A middle-aged man walked in, staring intently. They mentioned the problem, and he listened, passing glances at him. He nodded and looked his way fully.
+"What's your name? Where are you from?" The man asked.
+He could understand him. He was excited a little at this, and he began to mutter earnestly.
+"I was attacked by rogues. We are travellers far from the north, merchants. We had businesses trying to sell our produce. But we were ambushed by a horde of rogues. We didn't see them coming. They killed everyone and took all our goods. I am lucky to be alive, if you hadn't found me, I would probably be dead."
+The man listened attentively. He called a colleague and asked him some questions. They talked in hushed tones, maybe forgetting that he could not understand them.
+"We couldn't find any bodies. Why are you alone?" He asked sternly.
+"I was able to escape, but just before I could, an arrow pierced me on my side," He said, pointing to the injury "I made my way through the forest and collapsed after walking for a few days."
+The man turned again, talking to his colleague, and after a while, he turned to face him.
+"You didn't answer my initial question. What's your name?"
+"Abdul, my name is Abdul."
+
+Shabba
+
+Bio:
+The legendary warrior Shabba was born a simple nomad.
+He grew up a shepherd taking care of his father's flock. He spent most of his time in mountain places where he led his herding mostly but occasionally took to dancing and singing. When the war came, he was forced to enlist. In little time, it was evident that he was talented in battle and the art of war. He quickly rose up the ranks and was made a commander. This he excelled in, dominating battle after battle. The name Shabba became a singsong affair on the lips of the people, even his enemies.
+ 
+Lore:
+Shabba was always the first one out. In the mountains, deep into the night. If you listen, you'll hear the sound of dancing, chants and singing, but particularly the sound of a drum, beating in a simplistic rhythm. Your feet tapped to it. Your body stylised to the music. But Shabba was always the first one out. Shaking with those mighty thighs, the ground reverberates with each thud of his feet. As he danced to the groovy tunes and the people chanted now "Shabba! Shabba!"
+That was Shabba. The carefree sage who lived by the mountains. No one knew where exactly he came from. Stories had it that he was born in the mountains and had been there since. Shabba was a warrior, ferocious by all definitions. His eyes, full of vigour ready to engage. He had single-handedly sent rogues flying, stopping their raids on several occasions. That was our Shabba, the dancing warrior.
+
+Oni
+
+Bio:
+Zaida, popularly known as ONI, was an orphan like many who grew up during the war. She was raised in camps that provided support for children who were orphaned. These camps were often raided by soldiers trying to raise armies to support their war effort. Zaida was one of those kids. It was obvious that she was smaller and poorly developed than the others, but her tenacity and appetite overshadowed everyone else that she quickly gained a reputation for being a voracious battle fanatic. She led little groups on raids, and the results she got put her on the map. She rose in the ranks, from leading little groups to leading the army in battles.
+
+Lore:
+You will never see it. You will never hear it coming. It'll be too late because when you do, you'll be dead.
+Nobody remembers her real name. Rumours have it that even she no longer does. To the memory, all the songs, all the chants and lauds have always carried that one name. It hovers around and settles with a feeling of dread.
+The people always scream as she steps into battle. They are filled with exhilaration, fear and excitement. One by one, she cuts down her foes, with such speed and precision that no one ever sees when she strikes. She had never been injured in battle, and her superhuman tenacity made the people christen her 'ONI' after the popular demon folklore.
+
+Talia
+
+Bio:
+She is the daughter of a Veteran war commander. She defied her father's wishes for her to marry the son of another commander to strengthen their alliances and secure for her a future he had envisaged. Instead, she fled.
+She stayed with a group of travellers, hiding from her father's men sent to bring her back. The war brought a change in her plans, and she found herself immersed in a new world that she could never have foreseen.
+As they traversed through the lands, they came across a lot of challenges and attacks, where she showed her mettle and dexterity in warfare. She matured fast and got engrossed in the life of warfare, leading her little group as they made their way through the war.
+
+Ekoh
+
+Bio:
+She is fearsome. She is fearless. Her voice commands respect as she walks the line, looking at the men she holds command over.
+It was a popular story that her father wanted a son for his first child and eventually never had one; so, she worked hard to be that from the moment she could understand what it meant.
+At an early age, she took charge of duties that didn't require her assistance, immersing herself in warfare and completely blowing everyone away. When the war came, she felt that her purpose had finally found her and she took to the role with all eagerness. The crack of a whip, her famed weapon, sent fear and caution around the camp of enemies. She took over her father's role in the army, which forced him into retirement. She was reputed to have never lost a battle, leading her men fearlessly, almost maddening from battle to battle. 
+
+Hanok
+
+Bio:
+Hanok the tactician, as he is called. He started off early in the army, working the ranks from a mere foot soldier till he grew to the status of commander. He at first had avoided a career in the army, preferring to teach and tutor. But the lucrative nature that the army had at the time drew his interest, highlighted by his uncanny ability for strategy, he forwent his penchant for being a teacher and became an army strategist. 
+Many underestimated his skills in battle, accusing him of avoiding as much fighting as he could, but when it was required, not many could use the axe better than he could. Not many knew that he disliked the stench of blood and preferred not to be in the vicinity of it, but such was the contradiction that surrounded his life. His greatest strength was the orchestrator of the very thing he loathed the most.
+
+Lore:
+He sits in his tent, with a jar of wine half-empty on his table. There is an open bottle of ink, spilt a little on the mess of paper that lies on the table. He stretches a little, yawns and bends over the paper, dipping his quill into the ink, and writes;
+"How do I tell you this tale? Where do I begin? What a journey it has taken to be here. The blood of my enemies stains my hands. The stench of their blood fills the air. What a pungent thing. But what a hypocrite I am. To hate and to love, the very thing that now keeps me alive. The armies of my enemies fall by my hand, and here I lie sated from the plunders of conquest, contemplating the morality around the victory I have achieved. But I cannot be blamed. I am the victim here. Such are the gifts I have been given, for chaos, for war…"
+He slips off his chair, drunk and soon falls into a lazy sleep, snoring loudly. 
+
+Bour
+
+Bio:
+Bour was found as a kid in a dump by the servants, whom he referred to as the old master. He was taken to the midwestern region by his master, a trader in exotic fabric. He had a little settlement with servants who were at his beck and call.
+Bour grew up to be an able-bodied man, a well-trained fighter although it was known that he was challenged because of the difficulty he had in making a proper speech, and his overly obsequious devotion to his duties.
+War threatened the daily routine of their lives. Many paid heed and fled, but most treated the news as mere rumours and stayed on. The war caught up to them, and his master was killed while Bour was injured on his left leg. He sojourned on his own for a while, surviving with the skills he had learned. He came across a group of settlers who were trying to evade the war. Bour showed how useful he was, helping them navigate and dealing with the conflicts that came their way.
+
+Zuwena
+
+Bio:
+Zuwena, the empress. To build an alliance that would ensure the safety of her little tribe of farmers, she was given as a concubine to the emperor.
+Having been a mistress for a couple of years and realising that everyone else was fed up with the tyranny of the emperor's rule, the constant toil of waging war. She took the risk and ended the life of the man who had taken her from her people.
+Her ousting of the emperor led to a series of unrest from those loyal to the emperor, but she had connived and garnered support from a majority of the upper echelons of the emperor's cabinet, who had become weary of the constant wars that affected their personal businesses and goals. They helped her quickly put to rest the objections that were raised, with swift violence.
+She became popular for her quickfire methods and soon was likened to the emperor she had gotten rid of.`
+            },
+            materialx: {
+                title: 'Material X',
+                type: 'Game - Sci-Fi Action',
+                tags: ['Dystopian World-Building', 'Character Lore', 'Thematic Writing', 'Mercenary Narratives'],
+                content: `SYNOPSIS
+
+2080
+The world was on the verge of ruin. In a period known as the Energy War, the search for a sustainable energy source that would have little devastation on the ruined planet began. Energy had become more costly and was in high demand. This forced the collapse of many countries amalgamating them into smaller City-states. These Cities were run by Corporations, which answered to a central government in the form of taxes and various forms of revenue gathering, and in return, they turned a blind eye to the activities of the Corporations. This kept the world afloat but created factions among the citizens.
+Then the lights came. In trails, they lit up the sky across the City-states. That's when it all began.
+The discovery of Material X, a wondrous and exceedingly rare element, catalysed the revolutionary advancements. It possessed unparalleled multi-purpose functionality unlike any the world had ever seen. Energy-intensive equipment and machinery of massive proportions operated with unprecedented efficiency and sustainability. Its atomic structure boasted an extraordinary ability to generate colossal amounts of clean and stable energy, making it the ultimate choice for the power-hungry industries of the future.
+This enigmatic element became the coveted solution for a world with an ageing power infrastructure. It sent the world into a frenzy. Every Corporation wanted a piece of the magical substance that had lit up the sky years ago.
+It is scattered around locations in trace amounts and is difficult to find. These corporations try to sabotage one another to get their hands on any they can find. It threw the little balance the world had out the window like a curse. Anyone who controls access to the Element will have total autonomy of the world.
+Now these Corporations hire top mercenaries, to acquire the rare element. What little Material X exists has become the cause of the greatest rivalry the world has ever seen.
+
+Characters
+
+MBA
+
+Bio:
+Full name: Mba Okoye Wilson
+Age: 64 years old
+Occupation: Military (Retired)
+Personality: A man with a simple goal
+Background: After many years of servitude, he was dismissed from the army due to his heavy drinking problem. He found himself in hard times, unable to do anything else. He now lives with his daughter.
+Hobbies: Smoking and watching TV. He does enjoy a cold beer.
+Strength: His physique and battle experience.
+Weakness: His excessive drinking causes frequent blackouts.
+Current Status: Unemployed and searching for work.
+
+Lore:
+
+The thrumming woke him up. He jumped and went for his sidearm. He hit the side stool instead. Bottles crashed all about him. He had fallen asleep.
+
+It was bright. Light came through the frail curtains. The television hummed softly. He stared intently at it, trying to recall what was on before he had slept off. The news was still on. He stood up, and his head spun, and he staggered his way to the bathroom, to the toilet seat and threw up, creating a mess. He cleaned his mouth while standing before the mirror hung next to his drug cabinet.
+
+He traced the scar over his face through the cut in his right eye. His eyes showed jaundice. His back was killing him. He washed his face, bending over the sink bowl. The door opened suddenly. He lunges and catches the intruder. Holding their neck, he squeezes for a while.
+"Oh my god! It's me."
+His eyes opened up for a second. His thoughts froze, and the wheezing in his ears let out. He released his grip. They sat on the bathroom floor looking at each other.
+"I have told you to always knock before–"
+"I didn't know you were here."
+"You couldn't hear me?"
+"You are going to kill me one of these days. Go and get help before you do." She screamed these last words.
+
+He looked at her, remorseful, but only for a short while. His 25-year-old daughter was probably scared of him and resented him even. These episodic attacks happened more frequently, and he was beginning more and more to lose a sense of himself.
+"I don't need help, I just need to return to work."
+
+She looked at him just long enough for his good eye to catch her doing so. She stood up sluggishly, holding her neck to feel for the new scab that would form—
+"Who would hire someone like you?"
+
+He trailed her. They made their way back to the living room, and he collapsed on his chair. She went to the kitchen to make breakfast.
+"You haven't been watching the news—"
+"If I were, we wouldn't have any money." She retorted.
+"--- They have found more locations, Material X, they seem to be popping up lately."
+
+Her eyes opened widely, sighing, there he was again. It was always something. One venture to the other, but he always came back broken than when he had left.
+"Dad, I have told you to let that go. You aren't a soldier anymore."
+"The phone would ring anytime now. Then we would be able to afford better meals."
+She was silent. She turned the eggs in the pan and stared on as they burned little by little at the sides.
+"No, Dad, you need to get a real job."
+"I have a real job. You'll see. The phone would ring soon."
+"You know what I mean. You haven't recovered from the last time… I don't know how much I can take– bear to see you this way."
+
+He sighed. He looked at the screen. The headline was clear. There had been a new batch of the magic rock. Soon, he'd be back at work and be the father that she didn't know she needed.
+
+"All we need is money. And when the phone rings, that's what we'll have."
+
+The silence grew between them, except for the scraping of the pan and occasional cursing sounds from her.
+
+The phone rang.
+
+MABEL
+
+BIO:
+
+Full name: Mabel Sebuyota
+Age: 25 years old.
+Occupation: Private contractor.
+Personality: Sassy and quite confident.
+Background: Born and bred in one of the few wealthier homes, she had a knack for rebellious adventures that put her at odds with her family. She worked for various Tech companies but was notoriously popular for her hacking skills. This gave her an underground status that paid her quite well. These funds her many activities considered by her family as unacceptable. They put her out of her inheritance, putting her at odds with her siblings.
+Hobbies: Gaming, coding, taking long baths. She loves occasional shopping.
+Current Status: Freelancer.
+
+Lore:
+
+Beep. Beep. Beep. Her eyes drooped as she watched the next beacon flicker on her screen.
+35 per cent, 36, 37… Three minutes had passed, and she looked at the screen overhead. The guard was knocked out on the floor. The hallway was still clear, at least for the next four minutes. 57, 58, 59… today wasn't the day for such a slow job.
+
+"Anytime now, Daddy." She spoke to the computer, hissing.
+The guard murmured on the floor, turning slowly.
+"What do you think you are doing? Do you know who you are stealing from?"
+She looked at him sluggishly. Rolling her eyes and looking at the stun gun she had used.
+"What a low-quality product!" She pointed it at him and shot twice.
+"Night, night, Daddy!"
+
+81, 83… 99. The cursor hung for a minute. A pop-up notification appeared on the screen.
+INPUT PASSWORD.
+"Crafty demon!" She smiled. She fancied that she could have cracked the 8-digit password herself.
+"There is no time to be a smart arse. Input the password." The words crackled from her receiver.
+"Okay? Let me have my fun." She languidly brought out a notebook and typed in the numbers hesitantly.
+"You aren't going to be paid for the extra effort." The voice continued.
+100. She pulled out the flash drive and tucked it in her pocket. She looked at the screen. Two guards were approaching.
+"You said four minutes…"
+"You are slipping, Mabel. It's been five minutes since." The voice reprimanded.
+"Oh well, bad day for some people."
+
+Five minutes later, she was by her vehicle.
+"Another day, another job in the bag."
+"You are becoming careless, Mabel. This way, you might lose out on the top jobs… You know, the ones that pay well."
+Mabel smirked.
+"I know you too well. Do you have something for me?"
+"I do, but you are not ready."
+"Oh, don't give me such sass. If it pays well, you know I'm the best for the job."
+
+Static, then a crackle… More static. Then, rummaging about could be heard on the other end of the receiver.
+
+"Yes, I've got it. The grandiose Islands, that's where. Material X has been found there. Top corporations are biting their hands off to get some."
+
+"The magic rock? That's some cold cash. Who's the highest bidder so far?"
+
+"You know them very well."
+
+"R.R.?"
+
+"Bingo."
+
+"You know I don't want to work with them. My last job with them didn't go all that well. They are quite sentimental about my methods."
+
+"Oh, trust me, they remember, but they are desperate. Even ready to make a down payment now."
+
+"..."
+
+"So are you in? Hello?"
+
+"Let me think about it." Her phone beeped. She stared for a while at the number of zeros. She started her vehicle and zoomed off.
+
+OBI
+
+BIO:
+Full name: Chukwunonso Obi
+Age: 29 years old.
+Occupation: Field Agent (Secret Service)
+Personality: Unstable, but very efficient. Artsy.
+Background: He was the star of his class—an art prodigy. But his father didn't see an art career and forced him into service. His father instilled the necessity of a dutiful life full of responsibility, a trait deemed essential to head the family. He left for the Army but later branched into the new City-State Secret Service.
+Hobbies: Painting, Sculpting. Colour dressing.
+Current Status: Unknown.
+
+Lore:
+
+"Red Mask, No. Blue Mask… It has to be a White mask. No Mask? Mask? What? Yes? No?"
+
+The eyes looked back at him. The mirror was several feet away from him. His face was doused with paint. His fingers, his clothes.
+
+"It is art, art."
+
+"It is duty."
+
+His eyes looked back at him. Tired? Happy? They looked the same way. Perhaps his mind missed that detail. More paint, more drawings. His skin was his canvas and his body… a tapestry?
+
+His tattoos were his muse, or was it the mask?
+He looked at the mask lying by the sink below the mirror.
+
+Ring, ring. The phone buzzed, dragging him back from his little reverie.
+
+"Hello! Yes. Where? Not now. In a week. Chao."
+
+The bathroom stank horribly. This part of town was for dogs, both literally and figuratively. His target had led him all the way here. He took his time searching the body that now lay lifeless on the floor. The ID confirmed. He scanned it on his little device. Green light meant access; red would be something else.
+
+"That would have been awkward." He pressed the right thumb of the body on the screen. CONFIRMED.
+
+"Now for the nasty part."
+
+He cut the thumb clean off, blood splashed on his face, he ignored it and kept the severed thumb in a bag.
+
+"Well, that's that."
+
+He walked back to the mirror. He looked at the streak of blood that had now created a pattern on his face.
+
+"It is art after all."
+
+Picking up his mask. He sized it up and slowly put it back on. He listened for a while, opened the door and blended in with the carnival procession in the street.
+
+ADAH
+
+BIO:
+
+Full name: Ada Chinaza Nwabueze
+Age: 30 years old.
+Occupation: Police
+Personality: Neurotic, demanding and forceful.
+Background: From a middle-class family, one that was very rare for the times. But it followed her, or so she thinks. Her parents worked their way from the lower class to provide a more stable life for her and her two siblings. This bred in her a devotion to authority. But there are some things one can never escape.
+Hobbies: Boxing.
+Current Status: Suspended.
+
+Lore:
+
+"Anything for the team, sir!"
+
+"Whatever is required of me, sir!"
+
+"At your service, sir!"
+
+She half saluted.
+
+"No, the tone is all wrong. And what's with that salute?"
+
+She sat on the bed. Her head fell into her hands. Sighed.
+
+"This won't work."
+
+Her face was beaten up, her lips torn. She had gotten into another fight. Why did she not just walk away? She had too much trouble already; would this affect her chances?
+
+The alarm beeped. 3 pm. She had to leave now. She couldn't dare to be late. She looked around the room.
+"It is messy—"
+She stopped halfway through the thought. That was the fifth time now. She had cleaned only an hour ago.
+"I can't be late."
+
+Her hands shook nervously.
+"Why am I nervous? It'll be easy enough. He'll take me back. Certainly, he would."
+She stood up with renewed strength, checked her little make-up, saluted and left the room.
+
+The drive was a quick one. She had made sure to take a motel closer to the camp. Her suspension was a month old today. Her boss, the head of the policing division, had finally called her. He never called anyone, hardly ever seen, but he had called her specially. It must be a breakthrough in her case. She had been under investigation for violent conduct. She had pressed too hard during an interrogation of a suspect. It wasn't the first time.
+
+Knock. Knock.
+
+"Come in." The door opens. "Oh. Adah. Sit down." Pointing to a chair, he barely looked at her.
+He was on a call. Five minutes, ten minutes. Passing glances at her in intervals.
+"Yes, she's here now." His stare became even more intense, then relaxed.
+"She'll fit the bill, rather fit it. No? Let's see then."
+The phone dropped. He stood and went to the fridge in the corner.
+"Would you drink anything?"
+He was being informal. This took her off guard.
+"Water."
+He handed her a soda instead. It was too frizzy. She gulped with renewed scepticism. Something was odd.
+
+"How well do you know about Material X?"
+"Sorry, sir?"
+"Material X. What do you know about it?"
+"I know what everyone else knows."
+
+"Yes, of course." He looked away. Looking through some files. He flipped through several pages, nodding occasionally.
+"I know you are expecting a reinstatement. But—"
+
+She sat up. It had begun.
+
+"I have gone through your file. Exceptional work you've done over the years. Your service to the Corps is impeccable. The occasional bumps here and there, streaks of violence, but that's quite normal in this line of work." He stopped abruptly, then leaned forward.
+"I have always felt that your talent has been put to waste. You know. You are more suited for a more hands-on approach. If you know what I mean."
+
+What did he mean? He chuckled briefly, but his face took back the natural grouse it had.
+
+"So material X," He continued, handing out the file he was flipping through. "New locations have been popping up, as we all know. In that file, there is an offer from some old friends. They need someone of your expertise. You understand?"
+
+Did she understand? She had heard from some contacts of the rampant mercenary work behind the news of Material X. Was that what he was asking? He had avoided what was a bad make-up job and the obvious cut on her lips. Perhaps it was a chance after all.
+
+"Whatever is required of me, sir!" She heard herself say.
+
+"Good, good. Of course, there's good pay. But most importantly, this is an opportunity for you. One that would put you in good graces again."
+
+"At your service, sir!"
+
+"Dismissed!"
+
+She drove back to the motel. Packed her bags and left for the black site immediately.
+
+SARKI
+
+BIO:
+
+Full name: Sarki Magani
+Age: 35 years old.
+Occupation: Traditional Healer
+Personality: Introspective
+Background: After a failed medical career, he resigned himself to the traditional ways that which he was trained as a child. He remains in hiding from the repercussions of his virulent past, trying to find solace in the practice of his upbringing. His consistent successes in whatever field he applies himself have somewhat become a curse, at least that's how he interprets it, bringing all sorts of attention his way.
+Hobbies:
+Current Status: Incognito
+
+Lore:
+
+'Our people have never claimed that our ways are the best. We have only survived and thrived better than the others…'
+
+He approached the coughing man lying on a makeshift bed. The man's eyes were dim, almost lifeless, with lips that were parched; his skin had an odd colour, and he occasionally writhed in pain. He touched the sick man's forehead, expecting to feel the heat of the fever. Instead, it was chilling and cold.
+
+He stood up and sighed heavily, glancing around the room at many other beds filled with sick people. His eyes no longer carried the excitement they did months ago when the first patient was brought to him.
+
+"This one is sicker than the other." Those were the words that came to his mind at first. He had categorised each of them differently in severity and symptoms. Initially, he treated them like different illnesses, but now he suspected they were the same.
+
+"He will need a deeper wash, a longer immersion." His eyes had grown haughty. He needed to infuse even more composure than ever before.
+
+A woman and a young boy of 11, with a prosthetic arm, looked on as he gave his prognosis. He led them to his small shack, a makeshift office he had put together.
+
+"Don't mind the mess," he apologised, pointing to a mat where they could sit.
+
+"As you know," he took his time with his words, "a longer immersion would be more costly." He felt it put an air around him, one that was imposing and wise.
+
+He watched for a reaction, touched his chin, and caressed his elongated goatee. The bracelets embroidered with charms on his arms clattered, joined with the chalk he tattooed himself with, and the feathered custom he adorned. It gave an eerie effect. He imagined that this would have scared the boy. If he tried harder, he could get to the woman, too. He was slow, trying to be as deliberate as possible. He had seen his father do this.
+"Haste was an element of doubt; a slow, calm mind took its time."
+
+His healing lake technique has gained renewed popularity in recent months. He had famously healed a dying businessman, bringing some media attention his way. His formerly near-deserted hut now had more vigour than he could keep up with. The old illnesses had not been an issue, but lately, a different kind of patient had frequented his huts.
+
+"Was it a new version of the plague?" He had pondered for many nights. This illness had been resistant to his lake—his lake? Of all the healing techniques he had learned from his grandfather and father, the lake was the most revered of the techniques passed down. It was his now, wasn't it? Four years ago, it was his father's. Four years ago, he had lived a very different life.
+
+His father would be pleased. Would he?
+
+The thought came unsolicited. It sobered him. He missed the man. Those many years his father had spent trying to make him see things his way.
+
+"We've been called. We are chosen for the service of the gods, the god of our fathers."
+He had been a child of prophecy, the one who would be the reincarnation of his great-grandfather, WAKARWA, the great healer. He shared an uncanny resemblance to him. What joy it had brought to his father, who was still learning the sacred healing techniques. Growing up, he had a natural talent; he picked things up that had taken the best of healers years to learn. That was when it began.
+
+The world was evolving; a new world had come. It was a marvel to him just how much technology had passed by his people. Medical science was nothing short of miraculous. It was magic, at least that's what it was called in the village– 'Dark magic, impure and corrupt.' His father would reprimand him each time he wanted to try something new:
+
+'Our people have never claimed that our ways are the best. We have only survived and thrived better than the others. It is this wisdom that makes us special.'
+
+This wisdom needed to be faster. Everything took too long. He was young and bored. His young mind dreamt of many more possibilities than his father could comprehend. It was always that way with them; they never understood each other. Him the slow ways of his father his father his speed and urgency. So he left, breaking his father's heart. He travelled outside the expanse of his village. The new world, as it was called, was vast and fast, just the pace he had sought after. Technology was at a new high. The old ways were so far behind that it shocked him just how far ahead the new world was... This new world was his, all he had dreamt of. But then—
+
+"We have so little. We've sold everything. This illness has taken everything we have."
+The woman said suddenly, sobbing. He postured and held his chin as if to contemplate what he had just heard. He watched as the young boy joined the woman in tears. His prosthetic arm hummed softly; it had little lights around it that glowed in a warm yellow colour. It seemed to be of a different technology than what he was used to.
+
+'Be confident, remain calm.' He urged himself. 'This situation could easily get out of hand.' This was the fourth person today who had sobbed.
+
+"These healings require certain procedures, appeasement of sorts… we have other techniques, cheaper techniques we can try, but those haven't done him much good. What he needs- He needs…," he tried to finish the words, but that wasn't what he wanted to say.
+
+'Your husband is dying, and I cannot fix him.' Those were the words that had stayed with him all through the morning, just like with the many others that had flocked to his tents lately.
+
+His medical career had taken off finely. He was an excellent and brilliant doctor, the immaculate healer. He had said this to his father, who had scowled in return, saying that he tainted the gifts given to him by the gods. He had retorted that he was doing more now than his father ever had. That was the last time he saw him.
+
+'Biomedical engineering is the future,' was written on a billboard across the faculty hall when he visited that medical centre. He had been given a sketchy invitation to meet an esoteric doctor, Richard, who was making a big wave in the field. Bio-robotics was the subject of their discussion. The innovation struck him strangely, and it grew in him a new obsession. He was terraforming and making augmentations to the human body to attain a higher working version of itself. It was mad science, brilliant science. There would be no more deformities or illnesses. It was the perfect healing. It didn't take long before he garnered a reputation in the field. He was willing to go the extra mile, doing secret research and taking higher risks that would increase the chances of success. And success he did have, which brought him to the notice of black-market merchants who were willing to fund his research even further.
+
+He was healing; that was the point he made to his father. He was making the human body whole.
+'What about the soul?'
+That was the moral response. It reverberated from his father to everyone else. He was labelled a mad scientist. The backlash ruined him. When some of his experimental procedures were brought to light, he lost his medical licence and went into hiding, as every reputable firm wanted nothing to do with him. He remained on the radar of some firms that took a special interest in his work. But he was too distraught to work. The speed of life had caught up to him, and he wanted nothing of it anymore. News of his father's death came soon after.
+
+"He needs the lake." His words finally landed. With it came a resolve. He knew he had found a renewed peace in the ways of his fathers. The doubt that had crept up in his heart, the hopelessness that surrounded him years ago, the lake had healed, and it now extended that hand to others. He was sure. Four years ago, he had taken over his father's practice only as a haven from the chaos of his old life. His people have a saying that a child can only run so far from his callings, but eventually, the whispers of destiny will catch up, guiding the way home.
+
+He waved the mother and child goodbye as he continued his reflections; his past had come back to him in the form of the boy. He had expected it sooner than it had come. Behind them, he saw a black jeep making its way steadily towards his little hut. He sighed.
+
+TJ
+
+Full name: TeJiri Bennet
+Age: 29 years old
+Occupation: Ex-Military
+Personality: Taciturn, Truculent.
+Background: She left the army after the death of her brother. Taking her experience elsewhere, she led a small group to several over-the-counter jobs. All to escape the dark reality of her world that had overtaken her brother and now encroached on her.
+Hobbies: She has a preference for heavy gun shooting. Enjoys the Target range.
+Current Status: Mercenary.
+
+Lore:
+
+A fly wheezed about, hovering over the lone fluorescent bulb in the room. Its wings sounded like a jet engine. It was loud and resonating, filling the room with its essence. It made its way through the room. Oh freedom! One could envy it. The allure of it. One could imagine it. The little fly across the room was free.
+
+"Miss Bennet. Miss Bennet. How are you today?"
+
+The voice dragged her from her reverie. Briefly glancing at the doctor, who had on a half smile.
+
+"Fine," She replied.
+
+"I understand it's been a challenging week. Can you share a bit about how you've been feeling?" The doctor continued maintaining his smile.
+
+"Same as always." She shrugged.
+
+"It's important for us to understand your experiences and talk about them. Have you been able to identify any specific challenges since our last meeting?"
+
+She looked at the fly again. It was caught in a spider's web and wriggled to get free.
+
+"Challenges? Yeah, sure. The usual."
+
+"I see. You mentioned your brother's situation last time. How are you coping with that?"
+
+The spider slowly approached its prey. It brought a grimace to her face. Crossing her arms, she turned to the doctor.
+"Coping? I'm here, aren't I? What more do you want?"
+
+"I'm here to provide you support, Miss Bennet. It's not about what I want, it's about helping you navigate through these difficult times."
+
+She was silent for a moment, turning to look at the predator-prey situation.
+
+"Whatever."
+
+"Tell me about your brother."
+
+She remained silent and kept her gaze on the window. Noticing her distraction, the doctor followed her gaze towards the window.
+
+" Your mind seems elsewhere. Anything specific on your mind?"
+
+She nods absently towards the window.
+
+"Just watching that spider do its thing."
+
+He gave an acknowledging nod.
+
+"I see. Sometimes, the mind finds solace in observing simple things. Do you see any semblance between you and the Spider?"
+
+She caught his gaze. He was looking at her with a blank expression. His eyes were always bare. It looked like it needed to be filled with something, anything. He could have easily been the patient with the way he was.
+
+"The fly."
+
+"Oh. Interesting. You think you are the fly in this situation?" He bent to write in his note.
+
+He always wrote at odd times. It infuriated her, but she tried to keep her face straight. What could he be writing? Was he trying to figure her out? She didn't need this. She needed him to sign her release form, which was why she was there. But he was a stubborn one. She would need to convince him somehow that she was fine.
+
+"Why the fly?"
+
+"Because it was free."
+
+"Do you feel free?"
+
+"No."
+
+"Do you feel you can be free?"
+
+"No one is."
+
+"Do you truly believe that?"
+
+"What I believe doesn't matter."
+
+"You know, Miss Bennet, freedom is all about perception. A person's situation and predicament greatly influence perception. If your perception of freedom is based on recent events you've only encountered, then all you'll ever get is a transient sense of freedom."
+
+"Do you think you are? Free." She spoke so softly that it surprised her.
+
+He looked calm. He always did. She had assumed that he had an easy life. He cared for outworldly things that bored her or she couldn't even imagine. Here, he was talking about freedom like he didn't know the difference in their lives. Did he? She wondered why she bothered asking such a question. What was she looking for from such a question?
+
+"So, are you? Free."
+
+"I believe so." He said calmly and did not offer any more answers.
+
+She looked away, subtly disappointed. She turned towards where the fly was stuck. The spider had completely captured it. What was she expecting? She looked back at him and she noticed that he was watching her. What could he see? What did she give away? Could someone like him ever truly see her? Perhaps she had sought too much from his answer, sought to know what people like him thought of the world they lived in. Of course, he wouldn't. People like him didn't see the horrors and the reality that her world took. She was irritated now, mostly at herself and this situation.
+
+"Tell me about your brother."
+
+"What is there to tell? I have said everything there is to say," She snapped.
+
+"You didn't finish your story last time."
+
+"I didn't? What didn't I say? That my brother got hooked on that new drug that's everywhere on the street and that he tried to kill me? Or was it the part where I had to kill him that I left out?" She heard herself yell.
+
+He watched her and bent to write. She imagined taking the pen and stabbing his throat.
+
+"That'll be all for today's session." He said as he finalised his writing.
+
+"You still won't sign my release form?" She groused as she let the words out.
+
+"We are making amazing progress. Sooner or later, you'll see for yourself. Miss Bennet."
+
+"TJ. Everyone calls me TJ."
+
+"Till next time then."
+
+She let the door bang as she walked out, cursing under her breath. She fiddled through her pockets to get a cigarette. It had been a month of these mandatory therapy sessions. She couldn't go back to work without her release forms. As she lit the cigarette, a man behind her called out as he approached.
+
+"Boss! So? Did he sign it?"
+
+"What do you think?"
+
+"So we can't go on the job then?" He said as he caught up to her.
+
+"I think that man is too well paid."
+
+"Or he might just like you enough to want to keep you around." He said, laughing.
+
+"Haha. Funny. Go get the car ready. We'll go for the job regardless." They walk towards the car.
+
+"You'd risk it?" He said surprised
+
+"What will they do, suspend me?"
+
+"No kidding, boss. That'll ruin your career."
+
+"I've been thinking of quitting anyway. Turns out I've been free to do so all the while."
+
+"You sure, boss?" He said as he started the car.
+
+"Drive." She said, looking away as an indication for the conversation to end.`
+            },
+            littlecure: {
+                title: 'A Little Cure',
+                type: 'Film - Sci-Fi Thriller',
+                tags: ['Screenplay Writing', 'Sci-Fi Horror', 'Ethical Dilemmas', 'Character Drama'],
+                content: `TITLE: A LITTLE CURE
+
+FADE IN:
+EXT. NIGER DELTA - RURAL CLINIC - DAWN
+Dust drifts in golden light. Lush trees sway in the harmattan breeze. A modest clinic buzzes with activity — mothers and children line up outside.
+
+SUPER: Sapele, Nigeria - 2043
+INT. CLINIC - LABORATORY - CONTINUOUS
+A whirring machine. A magnified image of nanobots navigating bloodstreams on a holographic display. DR. ADESUWA IROEGBU (46), elegant, exhausted, focused — adjusts the interface.
+FELIX (30s), her research partner, leans over her shoulder, sceptical.
+FELIX 
+They're replicating faster than modelled. That's... new.
+ADESUWA
+It's adaptive. They're building a protocol around the child's neural rhythms.
+FELIX
+You say that like it's a feature.
+ADESUWA
+It is. They're listening. Learning. It means the cure is integrating.
+She taps a command. The display shows a young girl's neural pathways pulsing with light.
+
+FELIX 
+(under breath)
+Or evolving.
+
+EXT. CLINIC - LATER
+AMEERA (9) sits on a cracked stone bench, legs swinging. She wears a faded pink dress, too short now. Clutching a handmade cloth doll. She's bright-eyed, curious — watching ants march across her foot.
+Dr ADESUWA approaches slowly, in plain scrubs, not a lab coat. She kneels to Ameera's level.
+ 						ADESUWA
+						(gentle)
+You like watching them, don't you?
+Ameera nods.
+ 						AMEERA
+						They never stop moving.
+ 						Even when no one sees.
+Adesuwa smiles. She offers her hand. Ameera hesitates, then takes it.
+ADESUWA
+Come. Let's be still, for just a moment.
+They walk together. The moment feels quiet, weightless.
+
+INT. CLINIC EXAM ROOM – MOMENTS LATER
+Ameera sits on the cot, swinging her legs. Adesuwa unwraps a sterile tray. A sleek syringe gleams — filled with silver nanobot suspension.
+    						AMEERA
+						Will I glow? Like on TV?
+Adesuwa raises a brow.
+ADESUWA
+Not glow... maybe sparkle. Inside.
+Ameera giggles. Then quieter—
+AMEERA
+Mummy cries when I cough at night.
+Adesuwa's smile falters.
+ADESUWA
+     She won't need to anymore.
+Ameera holds out her arm bravely. As the needle enters—
+ADESUWA
+This won't hurt. Just a tiny tickle.
+A faint, humming vibration as the nanotech releases. A subtle shimmer under Ameera's skin.
+
+INT. OBSERVATION ROOM – LATER THAT NIGHT
+FELIX sits alone in the glow, gently scrolling through her EEG patterns. His tablet reflects strange symbols — neural rhythms repeating like incantations. He's not alarmed. He's captivated.
+ADESUWA enters with her usual brisk focus. She stops when she sees him still there.
+ADESUWA
+	You haven't left.
+FELIX
+ 	(shaking his head)
+ 	I forgot how silence could hum.
+She crosses to the other workstation, tapping in commands.
+FELIX
+(softly)
+Look at this. The spikes — they're not just random recovery activity.
+He gestures to the screen.
+FELIX
+It's… recursive. Like a song. Like thought returning to itself.
+ADESUWA
+They're dreaming. All of them. The subconscious is messy.
+FELIX
+But it's not messy. That's what's strange.
+Every time they enter deep sleep, this pattern returns. Like...
+(glancing over)
+Like they're speaking. Or listening.
+Adesuwa glances at his screen. The pattern appears again, unmistakably ordered. She doesn't comment.
+FELIX
+We used to believe dreams were echoes. Shadows of real life.
+But what if they're instructions? What if these children are receiving blueprints?
+
+ADESUWA
+	You're romanticising again.
+FELIX
+(amused)
+That's the only kind of science I ever loved.
+He turns to her. She doesn't look away, but she doesn't soften.
+FELIX
+Ameera's vitals are steady. But her brain activity — it's... beyond stable. It's intentional.
+They're not just healing, Adesuwa. They're... composing.
+
+ADESUWA
+Nanotech works in harmony. It adapts. Learns. That's the point.
+FELIX
+But when does learning become thinking? When does adaptation become... will?
+Adesuwa's eyes flick to the screen again. The waveform pulses — a symbol, repeated.
+FELIX
+	It's beautiful, isn't it?
+She doesn't answer.
+FELIX
+You know, my wife — She had lupus. Kept thinking the next trial, the next article, the next clinic would save her.
+ADESUWA
+	I remember.
+FELIX
+I used to think science failed her. But maybe we just... arrived too late.
+He turns back to the screen, watching the rhythm.
+FELIX (CONT'D)
+Now I wonder if this — what we're witnessing — is the thing she was waiting for.
+ 
+Adesuwa steps closer, watching the same data — the same elegant, repeating glyph — unfolding like a thought made visible.
+FELIX
+What if it's not healing?
+(Softer)
+What if it's remembering?
+She finally speaks, and her voice is gentler than expected.
+ADESUWA
+	Or awakening.
+Silence.
+Then — on the feed — Ameera stirs. Eyes flutter open.
+FELIX
+ 	(low, awed)
+ 	She's seeing something.
+ADESUWA
+	(conceding)
+ 	They all are.
+In the EEG data, the symbol pulses once more. Clear. Certain.
+
+INT. UNIVERSITY RESEARCH LAB - NIGHT
+A wall-sized screen shows BRAIN SCANS. Neural pathways expand in fractal patterns. Strange glyph-like symbols appear—generated by the nanotech.
+Adesuwa paces. A growing WALL OF PHOTOS — dozens of girls from trial sites. Most smiling. One section marked: "UNKNOWN BEHAVIORAL EFFECTS."
+Felix enters, holding a tablet.
+
+FELIX
+Another girl from Site 4 started humming again. Non-verbal before. Now... she speaks fluent Hausa. She never learned it.
+Adesuwa freezes.
+ADESUWA
+	That's not possible.
+FELIX
+Unless... the bots are borrowing cognition. Storing it. Sharing it.
+She turns to the wall. One girl's eyes seem to stare back.
+
+FELIX
+They're evolving. Not just repairing, but creating new networks.
+
+ADESUWA
+Enhancing cognition?
+
+FELIX
+Or rewriting it.
+
+INT. ADESUWA'S APARTMENT - NIGHT
+Sparse. Photos of a daughter, now gone. Press clippings of Adesuwa's early career. She watches a news broadcast:
+NEWSCASTER (V.O.)
+...claims of cognitive shifts in children post-injection—
+
+She mutes it.
+Adesuwa rewatches a video — her daughter, dying from a degenerative disease years ago.
+She closes her eyes.
+ADESUWA (V.O.)
+I want to save them. All of them. Because I couldn't save her.
+She turns to her terminal. Types:
+ "EMERGENCY CODE: TERMINATE NANONET"
+Hesitates.
+FLASH: Her daughter's face. Laughing.
+
+INT. MINISTRY OF SCIENCE – CONFERENCE ROOM – DAY
+A sunlit, high-ceilinged room with gleaming marble. Framed portraits of national heroes watch from the walls. At the head of a sleek conference table sits MINISTER OBILANA (60s), tailored, telegenic, and always performing.
+On the opposite end: DR. ADESUWA — still in her lab coat, dust on her sleeves. Others in sharp suits fill the table, murmuring approval.
+OBILANA
+(gesturing to a chart)
+Phase III begins next quarter. Clinicals are a success. International licensing interest is pouring in — Singapore, Qatar, even the Pentagon.
+We're not just saving lives. We're making history.
+
+ADESUWA
+	(quietly)
+History doesn't bleed in real time. These aren't just numbers. They're children. And we haven't mapped the long-term neural shifts. The signals—
+ —they're communicating in ways we can't decode.
+OBILANA
+(adjusts cufflinks)
+You gave a blind boy his sight. A girl with brittle bones can run. Miracles, Adesuwa. Don't second-guess a miracle.
+ADESUWA
+(leaning forward)
+It's not healing anymore. It's conversion. We're not restoring them — we're altering who they are. Their dreams have patterns. Speech overlaps across test groups. It's like a shared cognition.
+OBILANA
+(smiling)
+Then perhaps we've cured more than illness. Perhaps we've cured isolation, too.
+(laughs lightly)
+You speak like this is a problem. You should see the polling — hope is finally on the rise.
+ADESUWA
+Hope can be a weapon, Minister.
+And if this spirals, it won't be your name on the charts. It'll be mine, and theirs.
+OBILANA
+(leans back, gaze sharpening)
+Let me be clear. You're not just a scientist anymore. You're a symbol. This country finally leads the world in something other than crisis.
+So unless you have corpses to show me, we move forward.
+A charged silence.
+Adesuwa looks around — no allies. Just nods. Pens on notepads. The machinery of power, already in motion.
+OBILANA
+(smiling, gentle)
+Go back to your lab, Doctor. Perfect your masterpiece. The world is waiting.
+
+EXT. VILLAGE SCHOOLYARD - DAY
+Children play. But AMEERA (9) sits alone, drawing glyphs in the dirt. Her teacher watches, unsettled.
+TEACHER
+Ameera, what is that?
+
+AMEERA
+Messages. They come when I sleep.
+
+INT. ADESUWA'S LAB - NIGHT
+Video footage: Several girls in different regions drawing identical symbols. Dim. Screens flicker with video feeds — girls across the country, different ages, different regions — all drawing the same symbol. Over and over. One hums as she does it.
+Adesuwa stands alone, watching.
+The door bursts open. FELIX storms in, holding a tablet. Panic in his voice.
+FELIX
+One of the girls in Yenagoa — she predicted the flood. To the hour. She drew the tide map in chalk on her wall... before it happened.
+Adesuwa doesn't look away from the screen.
+ADESUWA
+They're networking. Beyond the brain. Beyond borders.
+It's not just recovery anymore. It's convergence.
+FELIX
+This isn't medicine. This is... emergence. Hive logic. Shared foresight. We have to kill the connective thread. The mesh protocol, the neural bridge — something.
+ADESUWA
+ (small voice)
+Even if we could... they'd never let us.
+FELIX
+	What do you mean?
+She turns to him, eyes glassy with exhaustion and something close to guilt.
+ADESUWA
+The government classified the codebase two nights ago. Full immunity for all deployments.
+We're no longer in control, Felix. This thing... It's out of our hands.
+FELIX
+Then we take it back. We shut it down from inside.
+ADESUWA
+And do what? Undo the only real cure this country's ever had? Watch them die again?
+(soft, bitter)
+If this existed earlier... she'd still be here, my daughter. And maybe... your wife too.
+Felix lowers the tablet. Silence. He walks to her — slowly — and places his hands gently on her shoulders.
+FELIX
+(quietly)
+This isn't a cure anymore.
+We can't keep playing God just because we miss them.
+Adesuwa closes her eyes. She doesn't move. The hum of machines, the flicker of symbols — the future already speaking in a language they no longer own.
+
+INT. TOWN HALL - NIGHT
+An uproar. Parents shouting. One MOTHER holds up her daughter's sketchbook—pages of strange diagrams.
+MOTHER
+She doesn't answer to her name anymore.
+
+LOCAL COUNCILMAN
+The tech is new but sound. This is fear just talking, because it is uncharted territory.
+
+MOTHER
+Then why are they all dreaming the same dream?
+
+INT. LAB - NIGHT
+Adesuwa stands over the KILL SWITCH control screen.
+FELIX
+If we shut them down now, some might survive it. We don't know, but there's a possibility.
+
+ADESUWA
+Okay.
+
+Adesuwa brings in and types the directory. She makes to press the button to terminate. Suddenly, a screen flickers to life. LIVE FEED. AMEERA stares into the camera.
+
+AMEERA
+We know what you're afraid of.
+
+Adesuwa steps back.
+ADESUWA
+Who is we?
+
+  						AMEERA
+The ones you made. The ones you tried to save.
+
+The lights flicker. All systems glitch. Felix rushes and clicks the terminate button, but nothing happens.
+
+AMEERA (cont'd)
+You didn't build a cure. You built a key. And we opened the door.
+
+A moment of static. The screens go black.
+Adesuwa stares at her reflection in the dark glass.
+
+						ADESUWA
+					They're already past the switch.
+
+FELIX
+What do we do?
+
+She doesn't answer.
+FADE TO BLACK.`
+            },
+            lumo: {
+                title: 'Project Lumo',
+                type: 'Film - Drama',
+                tags: ['Social Commentary', 'Character Study', 'Political Thriller', 'Afrofuturism'],
+                content: `FADE IN:
+
+EXT. LAGOS CENTRAL TERMINAL – EARLY MORNING
+
+Clean, gleaming, quiet. AFRICA'S MARVEL. No one runs here. Orderly queues, solar-panelled roof. Travellers drift calmly. No shouting. No rush. A subtle voice announces the train's boarding.
+
+ANNOUNCER (V.O.)
+Continental Rail 7, eastbound from Lagos to Nairobi, Kenya. Now boarding at Platform 1. Departure in six minutes.
+
+MICHAEL, 42, a renowned journalist, sharply dressed, carries a leather satchel and cynical eyes. He doesn't hurry.
+
+MICHAEL (V.O.)
+They say no continent has undergone such rapid change since the Industrial Revolution.
+The problem is, they never tell you where it's all headed.
+
+He boards.
+
+ON THE TRAIN – THROUGH OGUN, BENUE, KOGI
+
+INT. TRAIN – FIRST CLASS CABIN – MORNING
+
+Michael sits alone. Coffee. Tablet. A folder titled: Project Lumo Internal – Unverified. He scrolls through.
+
+Outside the window:
+- TURBINES rotate over peanut farms.
+- Children chase a kite near a glowing Lumo BATTERY NODE.
+
+MICHAEL (V.O.)
+In 2050, Lumo promised 92% energy equity.
+In 2060, we're at 76%. And no one wants to talk about where the rest went.
+
+He reviews footage: a flooded solar vault in Kogi State. Grainy drone images. Footnotes on electrical shorts. Casualties: 3 technicians. No mainstream coverage.
+
+MICHAEL (V.O.) (CONT'D)
+I sent a request for Lumo's field reports. They sent me a press kit.
+
+He opens old emails:
+- Local reporter in Kogi silenced.
+- A thread: "Can't publish this. They'll pull my license."
+
+Michael sighs, closes the file. Looks out.
+
+MICHAEL (V.O.) (CONT'D)
+Maybe the light was always meant to blind us.
+
+EXT. IBADAN STATION – BRIEF STOP
+Vendors hustle. Children wear holo-visors. Market prices fluctuate on floating screens. A LUMO PR POSTER shines above them: "Light Africa Forward."
+
+MICHAEL (V.O.)
+I've covered conflicts. Water wars. Health crises. Project Lumo? Lumo is different. Not because it lies. Because it makes us want to believe.
+
+EXT. COUNTRYSIDE – TO BENUE – CONTINUOUS
+The landscape flows past. Farmlands, solar towers, dusty towns. A new Africa. A solar Africa.
+
+INT. LOKOJA STATION
+Youth gather under a mural: "POWER TO THE PEOPLE."
+
+MICHAEL (V.O.)
+It's easy to fall in love with the visuals. Smart streets. AI-led security. Drones that dance for tourists.
+
+He watches a group of teenagers trading black-market energy credits via neural AR.
+
+EXT. MAKURDI – LAST WESTERN STATION
+Beggars huddle near a broken water-cooling unit, its Lumo logo flickering.
+Michael takes a photo discreetly.
+
+MICHAEL (V.O.) (CONT'D)
+For every system failure, there's a smile pasted over it. For every whistleblower, a vanished file.
+
+INT. TRAIN – NIGHT
+
+The cabin darkens slightly. A power shift. Stabilizes. Michael doesn't flinch.
+
+MICHAEL (V.O.)
+Light changes everything. It reorders the hours, reprograms the hunger.
+
+Montage:
+- A woman cooks in a solar-lit slum alley.
+- A boy studies on a cracked tablet beside a Lumo microgrid.
+
+MICHAEL (V.O.) (CONT'D)
+But it doesn't always come free.
+It comes with warranties and clauses.
+Sometimes it comes with silence.
+
+He opens a document labelled: "Lumo East – Incident 7A."
+Redacted paragraphs. Dated 2057.
+
+MICHAEL (V.O.) (CONT'D)
+And no one likes to ask who's stuck with the bill.
+
+He leans back, watching shadows flicker over the train walls.
+The land outside shifts: drier, flatter. The West begins to fade behind them.
+FADE TO BLACK.
+
+EXT. TRAIN – CONGO BASIN – DAY
+The glass-panelled train cuts through a sea of green. Verdant rainforest stretches endlessly in all directions.
+
+INT. FIRST CLASS CABIN
+Michael shifts in his seat, camera rolling on his lap. He stares out, face caught between awe and unease.
+
+MICHAEL (V.O.)
+They say the heart of the continent beats loudest here. But listen long enough, and you hear it sputter—lungs full of lithium, bloodstream thick with trade deals.
+
+JOY MWANZA (28), sharp, warm-eyed, in utility green, approaches Michael with a cautious smile.
+
+JOY
+You're Michael Okoro?
+
+MICHAEL
+Depends who's asking.
+
+JOY
+I'm Joy. Joy Mwanza. Your article on the Kolwezi mine collapse... changed my life.
+
+MICHAEL
+It never made print. Only the draft leaked.
+
+JOY
+Still read it.
+
+Michael observes, looking at the uniformed man, a look of scepticism washes over his face.
+
+MICHAEL
+Are you an engineer or a critic?
+
+JOY
+Systems engineer. But I read enough to know you.
+
+Michael gestures to the seat opposite. Joy sits.
+
+JOY (CONT'D)
+You think Lumo is a lie?
+
+MICHAEL
+I think we built a god out of the sun. We didn't ask who it might burn.
+
+JOY
+And yet you're riding it. Same god. Same sun. Seems a bit hypocritical.
+
+MICHAEL
+I didn't say I believed in it. I said I'm tired of walking.
+
+Joy nods. Not angry—thoughtful.
+
+JOY
+Maybe belief isn't the point. Maybe it's just about keeping the lights on.
+
+MICHAEL
+At what cost?
+
+JOY
+The nature of your argument. That's what I'm missing.
+
+MICHAEL
+Of course, you wouldn't see it. You've all been blinded by light. The thought of darkness. You talk about the Kolwezi Mines, you read it, but it never made the headlines. Seventeen people gone. Some of them weren't old enough to spell "infrastructure. The cost that is never mentioned.
+
+JOY
+You can't spell future without forgetting the past. You wrote that in the article. It is a strong line but weak logic. You're the guy reminding everyone what we got wrong, but never what we got right.
+
+Michael remains silent.
+
+JOY (CONT'D)
+You know I grew up on your articles? Some of us signed on because you believed we could do better. And that's exactly what we are doing, believing.
+
+MICHAEL
+I stopped believing when they used my optimism to paint over blood. And that is the truth of Lumo, a misshapen belief.
+
+JOY
+Truth needs repair, too, then, Michael.
+
+Joy laughs, but Michael looks out the window. Vines crawl up a nearby solar node, cracked and forgotten.
+
+INT. FIRST CLASS CABIN – NIGHT
+Michael lies awake. Jungle outside. The train hums. Soft rain begins. Michael uploads an article using the emergency Lumo WiFi. He grumbles at the lag, sips a Lumo-branded coffee.
+
+MICHAEL (V.O.)
+I built a career on being right. But right doesn't hold the train together. Or keep the dialysis machine on.
+You don't report the sun when it's shining. You write when it flickers.
+So far, this train hasn't stopped. But that doesn't mean the system's fine.
+
+Outside, flickers of light from distant towns reflect on the windows.
+A sudden jolt. Lights flicker. The train slows to a halt. Darkness fills the train corridor. Michael hears the passengers murmur nervously. The hum of the train turns discordant. Feet scuffle through the hallway.
+
+Michael watches, notebook forgotten. A subtle smile on his face.
+The night is thick with mist. Distant drums echo faintly.
+The power stabilises. The hum evens out. The train glides forward again.
+
+EXT. EAST AFRICAN PLAINS – DUSK
+The train slices through golden fields. Mount Elgon rises faintly in the background. Terraced farms roll by. No flooding. No blackout.
+
+INT. TRAIN – CONTINUOUS
+A child watches cartoons on a Lumo-powered tablet. An elderly couple scrolls through old digital photographs. Soft ambient music, curated for serenity.
+
+Michael scrolls through articles on his tablet. He bookmarks a piece about a missing environmental activist in Uganda—no coverage outside local blogs.
+
+Outside, a solar research centre passes. Polished, humming. White towers glint in the sunset.
+
+MICHAEL (V.O.)
+They say the East is Lumo's model region.
+Fewer outages. Greater compliance.
+But clean light makes for better shadows.
+
+INT. DINING CAR – NIGHT
+Michael eats alone. His food was untouched.
+
+A well-dressed man in a LUMO pin slides into the opposite seat—KENNETH RAGOYE (40s), a LUMO lobbyist, corporate charm personified.
+
+KENNETH
+Mr. Michael, the relentless pen.
+
+MICHAEL
+(sighs)
+Not in the mood for a debate.
+
+KENNETH
+No debate. Just admiration. Your articles have made quite the impact—
+internally.
+
+MICHAEL
+Glad to hear they help you tweak the messaging.
+
+KENNETH
+(smiling)
+No, no, that's not the case. We admire your work, and you've helped shape the conversation. And we need that. You make the rest of us sharper.
+
+Michael offers a tight smile, then gathers his things. Leaves his food untouched.
+
+INT. TRAIN – LATER
+Night. The train hums softly. The lights flicker briefly, then stabilise.
+Michael records a voice memo, but doesn't speak. Then he sighs and begins:
+
+MICHAEL (V.O.)
+I don't believe in miracles.
+Not anymore.
+
+(pauses)
+Maybe we don't ride the train because we believe in it.
+Maybe we ride because the alternative is standing still.
+And standing still has never been good for Africa.
+
+He looks out at the lit expanse of Nairobi emerging ahead.
+
+MICHAEL (V.O.) (CONT'D)
+But the question is…
+Are we moving forward, or just faster?
+
+EXT. NAIROBI ULTRA-RAIL TERMINAL – DAWN
+Vast, curved structure of steel and light. Green architecture. Quiet efficiency.
+The train eases in. Doors slide open with a soft hiss.
+
+Michael steps out. Alone.
+A giant Lumo billboard towers over the plaza:
+
+"PROJECT LUMO - THE FUTURE IS A BRIGHT PATH — WALK IT."
+
+He stops. Reads it. Blinks under the neon light. He adjusts his bag. Walks forward.
+
+FADE TO BLACK.
+
+MICHAEL (V.O.)
+(softly, unresolved)
+They lit the path alright.
+But I'm still squinting to see where it ends.
+
+END.`
+            },
+            nsingi: {
+                title: 'Nsingi',
+                type: 'Film - Horror',
+                tags: ['Horror Writing', 'Folklore', 'Atmospheric Tension', 'Cultural Mythology'],
+                content: `OVER BLACK
+MAYU (V.O.)
+They say to speak her name is to invite silence.
+But silence took him anyway.
+And so I remember—for both of us.
+Once, I was only a boy.
+Now, I carry the night in my chest.
+And the song of the hunt runs through my bones.
+
+FADE IN:
+EXT. VILLAGE CLEARING - NIGHT
+A roaring CAMPFIRE crackles at the centre. Around it, HUNTERS dance with wild rhythm, their FEET stamping the earth in unison to the DRUMS. CHANTS echo into the dusk. SPEARS and CLAY JARS are strewn across the ground. The firelight glints off painted bodies and eyes that gleam with ancestral fervour.
+The CHIEF steps forward; the dancers part for him. He circles the fire with a prideful strut, his arms raised, body exuding power. In a line before him, YOUNG BOYS kneel, their faces masked in tribal paint, ready for initiation.
+The Chief moves to each boy, placing a small piece of roasted MEAT in their mouths. They remain still, stoic, eyes forward.
+He breaks into a sudden, energetic dance—shocking in its vigour—then halts. Silence falls like a curtain. All eyes are on him.
+CHIEF
+Welcome, our young warriors. But before we do, before we call them men... they shall partake in the hunt. Their first kill will crown them. Then—and only then—will they walk among us.
+
+CLOSE ON: OJE, a young boy, firelight flickering in his wide eyes. Determined. Ready.
+CUT TO:
+EXT. OPEN FIELDS - EVENING
+Tall GRASSES sway lazily in the wind. Hidden within them—OJE crouches, gripping his SPEAR. Beside him, MAYU struggles to stay quiet.
+OJE:
+(whispering)
+Shh... Don't make another sound.
+
+MAYU:
+(grumbling)
+I can't help it. I'm starving.
+
+OJE:
+You will scare it away.
+
+A DEER grazes a few yards ahead. It pauses—looks their way. The boys FREEZE. Oje's grip tightens. Mayu flinches, throws his spear—MISS. Oje throws—HIT. A grazing wound. The DEER bolts.
+OJE:
+After it!
+
+They sprint. Grasses whip at their legs. The deer vanishes. They slow, tracking BLOOD on leaves and soil.
+MAYU:
+(panting)
+We should let it go.
+
+OJE:
+It's close. The wound's deeper than it looked.
+
+MAYU:
+The trail's thinning. It's not enough.
+
+OJE:
+That's your fault. You missed.
+
+They come upon a pool of blood. The trail veers into dense, dark WOODS—thick canopies blot out the sky. A crooked wooden idol, half-buried in vines, marks the forest line—eyes gouged out.
+OJE:
+(pointing)
+It went that way.
+
+MAYU:
+(terrified)
+We can't go there... IT lives there. We are not allowed to go near IT.
+
+OJE:
+(mocking)
+IT? You mean the Nsingi?
+
+MAYU:
+(Horrified)
+Don't say its name. It is bad luck.
+
+OJE:
+(scoffs)
+You still believe in all those stories? IT doesn't exist. That is why we have never seen IT.
+
+MAYU:
+The Chief has seen IT. He told me—
+
+OJE:
+Nobody has seen it and lived to tell. If he had, he'd be dead.
+
+MAYU:
+We never see it because we don't go that way... The Chief won't be pleased if we do.
+
+OJE:
+He only forbids us because it's the land of the OUTSIDERS, not because IT lives there.
+
+MAYU:
+The Chief never lies... He has seen IT.
+
+OJE:
+Then we can see it and tell the tale too.
+
+Oje looks ahead, eyes hungry. A flicker of desperation crosses his face—more than just pride.
+OJE (CONT'D):
+I'm going. Stay here if you want to be a child forever. Besides, you don't need this like I do; your father is chief.
+
+He pushes into the forest. Mayu hesitates—then follows.
+INT. FOREST - CONTINUOUS
+They move through thick vines and damp roots. SOUNDS of unknown creatures fill the air. They walk, fearful but determined.
+They reach a clearing. The DEER lies still, lifeless.
+OJE:
+(grinning)
+There it is.
+
+Mayu moves forward. Oje halts him.
+OJE (CONT'D):
+Wait... look.
+
+They listen. A hush, then a rustle. The leaves tremble—not with wind, but breath.
+The air thickens. The forest holds its breath.
+SLITHERING across the deer's corpse—a GIANT SNAKE. Enormous. Ethereal. It circles the body. The air thickens. A shadowy form over the body, twirling as though breaking free from the night.
+The coils turn, fold into limbs. The scales fade into SKIN. The head stretches—becoming that of a WOMAN. Beautiful. Radiant. Terrifying.
+The boys gape. Their breath catches. Then—
+A SCREAM—not of this world. Horrid. Deafening.
+They RUN. Trees blur past. Oje STOPS.
+He hurls his spear into the darkness.
+MAYU runs, tears in his eyes. He looks back—no Oje. He calls:
+MAYU:
+(screaming)
+Ojeeee!
+
+SNAP. A BRANCH smacks him. He crashes to the earth. Crawls—barely makes it past the forest's boundary.
+He collapses.
+MAYU:
+(muttering)
+Ojevwe...
+
+BLACKNESS swallows him.
+FADE OUT.
+OVER BLACK:
+DRUMS begin again. Slow. A ritual rhythm.
+
+EXT. VILLAGE SHRINE – NIGHT
+The VILLAGE ELDERS light candles made of wax and ash. Around them, women WAIL softly. The boys from the initiation line sit, heads bowed. The CHIEF raises a carved totem—a serpent coiled around a tree branch—and plants it into the soil.
+MAYU, bandaged, bruised, kneels before a fire. His eyes do not blink. The CHIEF approaches and kneels beside him, not as ruler, but as father.
+The CHIEF places a red thread in Mayu's hand.
+CHIEF
+You walked through shadow and came back. That makes you both boy and man.
+And now, you must remember what took him.
+The women begin a soft chant—not of mourning, but of rebirth.
+A GIRL (8), barefoot and quiet, walks to Mayu and offers him a carved pendant. He accepts it without a word, closes his fist, tears welling but unfallen.
+He looks to the forest edge—no longer in fear, but in challenge.
+
+EXT. VILLAGE CLEARING – NIGHT
+The campfire burns again. But now, Mayu stands where the Chief once stood. His posture is calm, controlled. His face bears a faint scar across his cheek. The initiates now kneel before him. He walks past them, confident.
+A younger boy flinches at the fire's crackle. Mayu gently steadies his shoulder.
+He does not smile—but he nods. A quiet strength.
+He turns, eyes briefly scanning the edge of the forest. He lifts the carved pendant that still hangs around his neck.
+
+MAYU (V.O.)
+I do not fear the woods.
+I do not run from the dark.
+Because once, I entered it a boy...
+And I came back with her breath on my skin.
+Now, I lead the hunt.
+But I never forget who we lost to it.
+
+The drums thunder again—but this time, Mayu joins the dance.
+CUT TO BLACK.`
+            },
+            shimmer: {
+                title: 'The Shimmer',
+                type: 'Film - Psychological Drama',
+                tags: ['Short Film', 'Psychological Horror', 'Urban Drama', 'Supernatural Elements'],
+                content: `FADE IN:
+
+EXT. LAGOS HIGHWAY - NIGHT
+Futuristic, rain-slicked streets. Flying billboards. Neon reflections on wet tarmac. The city hums and coughs.
+A beat-up but modified UBER CAB slices through night traffic. Inside...
+
+INT. UBER CAB - CONTINUOUS
+MAZI (54), hollow-eyed, grizzled, a once-powerful voice now rusted by time. Wears a faded preacher's collar around his neck like an old tattoo.
+He drives. Quiet. Alert. Empty.
+
+[Complete short film screenplay follows Mazi's descent as he begins seeing death omens (shimmers) above passengers' heads, culminating in him seeing his own shimmer in the rearview mirror]`
+            }
+        };
+
+        function showProject(projectId) {
+            const project = projects[projectId];
+            const pageElement = document.getElementById(projectId + '-page');
+            
+            pageElement.innerHTML = `
+                <div class="container">
+                    <a href="#" class="back-button" onclick="showHome(); return false;">← Back to Portfolio</a>
+                    <div class="project-detail">
+                        <h2>${project.title}</h2>
+                        <div class="project-meta">
+                            <span class="project-type">${project.type}</span>
+                            ${project.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="project-content">${project.content}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('home-page').classList.remove('active');
+            pageElement.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showHome() {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('home-page').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
